@@ -6,7 +6,7 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/11/28 17:03:05 by hahel            ###   ########.fr       */
+/*   Updated: 2026/11/29 10:55:10 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CODEXION_H
 
 # include <pthread.h>
+# include <stdbool.h>
 # include <stdint.h>
 
 typedef enum e_scheduler
