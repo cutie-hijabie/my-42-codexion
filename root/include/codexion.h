@@ -6,7 +6,7 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/11/30 17:17:00 by hahel            ###   ########.fr       */
+/*   Updated: 2026/11/30 22:06:18 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,5 +109,6 @@ typedef struct s_sim
 static bool			is_decimal(const char *str);
 bool				parse_number(const char *str, int *out);
 static bool			parse_scheduler(const char *str, t_scheduler *out);
+static bool			parse_fields(char **argv, int *out);
 
 #endif
