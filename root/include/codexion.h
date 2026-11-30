@@ -6,13 +6,14 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/11/29 10:55:10 by hahel            ###   ########.fr       */
+/*   Updated: 2026/11/30 09:12:14 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CODEXION_H
 # define CODEXION_H
 
+# include <limits.h>
 # include <pthread.h>
 # include <stdbool.h>
 # include <stdint.h>
@@ -103,5 +104,8 @@ typedef struct s_sim
 	int				created_coder_thread_count;
 	int				joined_coder_thread_count;
 }					t_sim;
+
+static bool			is_decimal(const char *str);
+bool				parse_number(const char *str, int *out);
 
 #endif
