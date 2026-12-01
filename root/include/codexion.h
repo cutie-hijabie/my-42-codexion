@@ -6,7 +6,7 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/11/30 22:06:18 by hahel            ###   ########.fr       */
+/*   Updated: 2026/12/01 07:21:51 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <limits.h>
 # include <pthread.h>
 # include <stdbool.h>
+# include <stddef.h>
 # include <stdint.h>
 # include <string.h>
 
@@ -110,5 +111,7 @@ static bool			is_decimal(const char *str);
 bool				parse_number(const char *str, int *out);
 static bool			parse_scheduler(const char *str, t_scheduler *out);
 static bool			parse_fields(char **argv, int *out);
+static bool			validate_config(int coder_count);
+bool				parse_config(int argc, char **argv, t_config *out);
 
 #endif
