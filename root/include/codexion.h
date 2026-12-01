@@ -6,7 +6,7 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/12/01 10:33:50 by hahel            ###   ########.fr       */
+/*   Updated: 2026/12/01 15:59:27 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,4 +120,9 @@ bool				time_add(int64_t timestamp_us, int64_t duration_us,
 						int64_t *out_us);
 void				pause_until(int64_t now_us, int64_t finish_us);
 int64_t				elapsed_ms(int64_t now_us, int64_t start_us);
+bool				request_before(const t_request *a, const t_request *b,
+						t_scheduler scheduler);
+void				heap_swap(t_heap *heap, int first, int second);
+int					heap_best_child(const t_heap *heap, int parent,
+						t_scheduler scheduler);
 #endif
