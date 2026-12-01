@@ -6,7 +6,7 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/12/01 07:21:51 by hahel            ###   ########.fr       */
+/*   Updated: 2026/12/01 10:33:50 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 # include <stddef.h>
 # include <stdint.h>
 # include <string.h>
+# include <time.h>
+# include <unistd.h>
 
 typedef enum e_scheduler
 {
@@ -113,5 +115,9 @@ static bool			parse_scheduler(const char *str, t_scheduler *out);
 static bool			parse_fields(char **argv, int *out);
 static bool			validate_config(int coder_count);
 bool				parse_config(int argc, char **argv, t_config *out);
-
+bool				time_now(int64_t *out_us);
+bool				time_add(int64_t timestamp_us, int64_t duration_us,
+						int64_t *out_us);
+void				pause_until(int64_t now_us, int64_t finish_us);
+int64_t				elapsed_ms(int64_t now_us, int64_t start_us);
 #endif
