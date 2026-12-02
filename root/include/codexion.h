@@ -6,7 +6,7 @@
 /*   By: hahel <hayat.ahel@learner.42.tech>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:57:13 by hahel             #+#    #+#             */
-/*   Updated: 2026/12/01 15:59:27 by hahel            ###   ########.fr       */
+/*   Updated: 2026/12/02 15:19:26 by hahel            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,12 +108,14 @@ typedef struct s_sim
 	int				created_coder_thread_count;
 	int				joined_coder_thread_count;
 }					t_sim;
+typedef struct s_log_buffer
+{
+	char			*data;
+	size_t			pos;
+	size_t			capacity;
+}					t_log_buffer;
 
-static bool			is_decimal(const char *str);
 bool				parse_number(const char *str, int *out);
-static bool			parse_scheduler(const char *str, t_scheduler *out);
-static bool			parse_fields(char **argv, int *out);
-static bool			validate_config(int coder_count);
 bool				parse_config(int argc, char **argv, t_config *out);
 bool				time_now(int64_t *out_us);
 bool				time_add(int64_t timestamp_us, int64_t duration_us,
@@ -125,4 +127,11 @@ bool				request_before(const t_request *a, const t_request *b,
 void				heap_swap(t_heap *heap, int first, int second);
 int					heap_best_child(const t_heap *heap, int parent,
 						t_scheduler scheduler);
+bool				heap_push(t_heap *heap, t_request *request,
+						t_scheduler scheduler);
+const t_request		*heap_peek(const t_heap *heap);
+t_request			*heap_pop(t_heap *heap, t_scheduler scheduler);
+bool				format_log(t_log_buffer *buffer, int64_t timestamp_ms,
+						int coder_id, const char *message);
+
 #endif
